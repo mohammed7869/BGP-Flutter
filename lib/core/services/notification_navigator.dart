@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../ui/screens/admin/adminDashboard.dart';
+import '../../ui/screens/admin/jamaatTransfersScreen.dart';
 import '../../ui/screens/common/notifications_screen.dart';
 import '../../ui/screens/qardan_hasana/qardan_detail_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'local_storage_service.dart';
 import 'miqaat_service.dart';
 
 /// Handles notification tap deep-linking — routes to the correct screen
@@ -155,6 +157,23 @@ class NotificationNavigator {
           navigator.push(
             MaterialPageRoute(
               builder: (context) => QardanDetailScreen(applicationId: appId),
+            ),
+          );
+        } else {
+          navigator.push(
+            MaterialPageRoute(
+              builder: (context) => const NotificationsScreen(),
+            ),
+          );
+        }
+        break;
+
+      case 'transfer':
+        final userData = await LocalStorageService().getUserData();
+        if (userData != null && (userData.roles == 2 || userData.roles == 6)) {
+          navigator.push(
+            MaterialPageRoute(
+              builder: (context) => const JamaatTransfersScreen(),
             ),
           );
         } else {

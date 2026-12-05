@@ -82,6 +82,8 @@ class NotificationModel {
         return 'Survey';
       case 'member':
         return 'Member';
+      case 'transfer':
+        return 'Jamaat Transfer';
       case 'general':
       default:
         return 'General';

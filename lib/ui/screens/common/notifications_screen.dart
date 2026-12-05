@@ -131,7 +131,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
 
     // For these types, show a dialog with image and details directly instead of navigating
-    if (['admin', 'general', 'survey', 'member'].contains(notification.type)) {
+    if (['admin', 'general', 'survey', 'member', 'transfer'].contains(notification.type)) {
       _showNotificationDetailsDialog(notification);
       return;
     }
@@ -716,6 +716,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         return Icons.poll;
       case 'member':
         return Icons.person;
+      case 'transfer':
+        return Icons.swap_horiz;
       case 'general':
       default:
         return Icons.notifications;
@@ -735,6 +737,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         return const Color(0xFFFFA726);
       case 'member':
         return const Color(0xFF43A047);
+      case 'transfer':
+        return const Color(0xFF461D17);
       case 'general':
       default:
         return const Color(0xFF546E7A);
